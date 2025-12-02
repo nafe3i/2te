@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <label for="question"><input type="text" name="question" id="question" >question</label>
+    <label for="reponse"><input type="text" name="reponse" id="reponse">reponse</label>
+    <div id="list"></div>
+
+
+    <button type="button" id="show"> addflash</button>
+  </body>
+  <script>
+    const question = document.getElementById("question"); 
+    const reponse = document.getElementById("reponse")
+    const aff = document.getElementById("list");
+    const butt = document.getElementById("button");
+    let cards = localStorage.setItem('cardse',JSON.parse) || [];
+    const stk =  localStorage.getItem('cardse',JSON.stringify(cards));
+
+
+
+    function stock (){
+        card = {
+            ques : question.value,
+            repo : reponse.value
+        };
+        cards.push(card);
+
+
+    }
+
+    function affiche() {
+        aff.innerHTML="";
+        cards.forEach(carde => {
+            const qs = document.createElement("h3");
+            qs.value=question.value;
+            const rs =document.createElement("h3");
+            rs.value= reponse.value;
+            aff.appendChild(qs);
+            aff.appendChild(rs);
+        });
+        console.log(qs,rs);    }
+
+    butt.addEventListener("click",stock(),affiche())
+  </script>
+</html>
